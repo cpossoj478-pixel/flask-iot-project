@@ -2,12 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Monitor IoT</title>
+    <title>Inicio | Proyecto IoT</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Lectura de Sensor IoT</h1>
-    <p>Temperatura: {{ data.temperature }} °C</p>
-    <p>Humedad: {{ data.humidity }} %</p>
+    <header>
+        <h1>Bienvenido al Proyecto IoT</h1>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/huerta">Huerta</a>
+            <a href="/iot">¿Qué es IoT?</a>
+            <a href="/about">Sobre la App</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Monitoreo Inteligente de Temperatura y Humedad</h2>
+        <p>Este sistema permite visualizar datos en tiempo real obtenidos desde sensores conectados.</p>
+        <div class="buttons">
+            <a href="/huerta" class="btn">Ver Proyecto</a>
+            <a href="/data" class="btn">Ver Datos</a>
+        </div>
+    </main>
+    <img src="{{ url_for('static', filename='images/iot.png') }}" alt="IoT" class="image">
 </body>
 </html>

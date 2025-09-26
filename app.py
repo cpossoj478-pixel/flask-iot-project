@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, jsonify
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
@@ -8,9 +8,20 @@ sensor_data = {"temperature": None, "humidity": None}
 def index():
     return render_template("index.html", data=sensor_data)
 
+@app.route("/huerta")
+def huerta():
+    return render_template("huerta.html")
+
+@app.route("/iot")
+def iot():
+    return render_template("iot.html")
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
 @app.route("/update", methods=["POST"])
 def update():
-    global sensor_data
     content = request.get_json()
     if content:
         sensor_data["temperature"] = content.get("temperature")
